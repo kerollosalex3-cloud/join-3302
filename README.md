@@ -1,20 +1,20 @@
 # Join
 
-Join ist ein responsives Kanban-Tool zur Aufgaben- und Kontaktverwaltung. Das Projekt entstand als Lernprojekt im Rahmen eines Webentwicklungs-Bootcamps.
+Join is a responsive Kanban tool for managing tasks and contacts. It was created as a learning project during a web development bootcamp.
 
-## Funktionen
+## Features
 
-- Anmeldung mit E-Mail-Adresse und Passwort oder als Gast
-- Aufgaben erstellen, bearbeiten und löschen
-- Aufgaben auf einem Kanban-Board verwalten und per Drag-and-drop verschieben
-- Aufgaben nach Titel oder Beschreibung durchsuchen
-- Aufgabendetails mit Priorität, Fälligkeitsdatum, Zuständigkeiten und Unteraufgaben anzeigen
-- Kontakte erstellen, bearbeiten, löschen und suchen
-- Kontakte Aufgaben zuweisen
-- Dashboard mit einer Übersicht der Aufgaben
-- Responsive Darstellung für Desktop und mobile Geräte
+- Sign in with an email address and password or as a guest
+- Create, edit, and delete tasks
+- Manage tasks on a Kanban board and move them using drag and drop
+- Search tasks by title or description
+- View task details, including priority, due date, assignees, and subtasks
+- Create, edit, delete, and search contacts
+- Assign contacts to tasks
+- View a task overview on the dashboard
+- Responsive layout for desktop and mobile devices
 
-## Technologien
+## Technologies
 
 - HTML
 - CSS
@@ -22,53 +22,51 @@ Join ist ein responsives Kanban-Tool zur Aufgaben- und Kontaktverwaltung. Das Pr
 - Firebase Authentication
 - Firebase Realtime Database
 
-## Projekt lokal starten
+## Run the project locally
 
-Das Projekt benötigt keinen Paketmanager. Starte es über einen lokalen Webserver, da die Anwendung JavaScript-Module und Firebase verwendet.
+The project does not require a package manager. Run it through a local web server because the application uses JavaScript modules and Firebase.
 
-1. Repository klonen:
+1. Clone the repository:
 
    ```bash
    git clone <REPOSITORY-URL>
    ```
 
-2. Den Projektordner in Visual Studio Code öffnen.
+2. Open the project folder in Visual Studio Code.
 
-3. `index.html` über eine lokale Server-Erweiterung starten, zum Beispiel **Live Server**.
+3. Open `index.html` using a local server extension, such as **Live Server**.
 
-> Die Anwendung sollte nicht direkt über `file://` geöffnet werden.
+> Do not open the application directly using `file://`.
 
-## Firebase einrichten
+## Set up Firebase
 
-Die Firebase-Konfiguration befindet sich in `scripts/firebase.js`. Für eine eigene Installation:
+The Firebase configuration is located in `scripts/firebase.js`. To set up your own installation:
 
-1. Ein Firebase-Projekt in der [Firebase Console](https://console.firebase.google.com/) erstellen.
+1. Create a Firebase project in the [Firebase Console](https://console.firebase.google.com/).
 
-2. **Firebase Authentication** und **Realtime Database** aktivieren.
+2. Enable **Firebase Authentication** and **Realtime Database**.
 
-3. Die Firebase-Konfiguration in `scripts/firebase.js` durch die Daten des eigenen Projekts ersetzen.
+3. Replace the Firebase configuration in `scripts/firebase.js` with your own project's configuration.
 
-4. Die gewünschten Anmeldeanbieter aktivieren, darunter gegebenenfalls E-Mail/Passwort und anonymen Login.
+4. Enable the desired sign-in providers, including email/password and anonymous sign-in if needed.
 
-5. Sichere Datenbankregeln festlegen.
+5. Set secure database rules.
 
-6. Die verwendete Hosting-Domain in Firebase für die Anmeldung autorisieren.
+6. Authorize your hosting domain in Firebase for sign-in.
 
-## Projektstruktur
+## Project structure
 
 ```text
 .
-├── assets/       # Icons und Schriftdateien
+├── assets/       # Icons and fonts
 ├── CSS/          # Stylesheets
-├── html/         # App-Seiten
-├── scripts/      # JavaScript-Module
-├── index.html    # Login-Seite
-├── script.js     # Gemeinsam verwendete Funktionen
-└── style.css     # Globale Styles
+├── html/         # Application pages
+├── scripts/      # JavaScript modules
+├── index.html    # Login page
+├── script.js     # Shared functions
+└── style.css     # Global styles
 ```
 
-## Hinweis
+## Note
 
-> Dieses Projekt ist ein reines Übungsprojekt und ist zu Lernzwecken im Zuge unserer Weiterbildung bei der [Developer Akademie](https://developerakademie.com) entstanden.
-
-   
+> This is a practice project created for learning purposes during our training at [Developer Akademie](https://developerakademie.com).

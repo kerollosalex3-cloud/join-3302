@@ -1,11 +1,11 @@
-# VS Code-Einstellungen
+# VS Code settings
 .vscode/
-# Systemdateien
+# System files
 .DS_Store
 Thumbs.db
 
-# Lokale Umgebungsvariablen (falls du sie nutzt)
+# Local environment variables (if used)
 .env
 
-# Abhängigkeiten (falls du mal npm nutzt)
+# Dependencies (if npm is used)
 node_modules/
