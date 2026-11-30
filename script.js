@@ -225,27 +225,55 @@ export function openDeleteConfirmDialog(question, onConfirm) {
     <div class="delete-confirm-actions">
     <button class="btn" type="button" id="y">Löschen</button>
     <button class="btn secondary-btn" type="button" id="n" autofocus>Abbrechen</button></div>`);
-    const confirmButton = getElement("#y");
-    const cancelButton = getElement("#n");
+    bindDeleteConfirmHandlers(onConfirm);
+}
+
+/**
+ * Binds the delete confirmation controls.
+ * @param {Function} onConfirm Delete callback.
+ */
+function bindDeleteConfirmHandlers(onConfirm) {
     const modal = getElement("#modal");
     modal.oncancel = event => {
-        if (confirmButton.disabled) event.preventDefault();
+        if (getElement("#y", modal).disabled) event.preventDefault();
     };
-    confirmButton.onclick = async () => {
-        confirmButton.disabled = true;
-        cancelButton.disabled = true;
-        getElement(".delete-confirm-error", modal).textContent = "";
-        try {
-            await onConfirm();
-            closeModal();
-        } catch (error) {
-            getElement(".delete-confirm-error", modal).textContent =
-                `Error deleting: ${error.message}`;
-            confirmButton.disabled = false;
-            cancelButton.disabled = false;
-        }
-    };
-    cancelButton.onclick = closeModal;
+    getElement("#y", modal).onclick = () => confirmDeletion(onConfirm);
+    getElement("#n", modal).onclick = closeModal;
+}
+
+/**
+ * Runs a confirmed deletion and reports any failure.
+ * @param {Function} onConfirm Delete callback.
+ * @returns {Promise<void>} Resolves after the deletion attempt.
+ */
+async function confirmDeletion(onConfirm) {
+    setDeleteConfirmPending(true);
+    getElement(".delete-confirm-error", getElement("#modal")).textContent = "";
+    try {
+        await onConfirm();
+        closeModal();
+    } catch (error) {
+        showDeleteConfirmError(error);
+        setDeleteConfirmPending(false);
+    }
+}
+
+/**
+ * Enables or disables the delete confirmation controls.
+ * @param {boolean} pending Whether deletion is in progress.
+ */
+function setDeleteConfirmPending(pending) {
+    getElement("#y").disabled = pending;
+    getElement("#n").disabled = pending;
+}
+
+/**
+ * Displays a failed deletion in the confirmation dialog.
+ * @param {*} error Deletion error.
+ */
+function showDeleteConfirmError(error) {
+    const message = error instanceof Error ? error.message : String(error);
+    getElement(".delete-confirm-error", getElement("#modal")).textContent = `Error deleting: ${message}`;
 }
 
 /**

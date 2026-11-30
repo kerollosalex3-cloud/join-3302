@@ -211,13 +211,7 @@ async function finishRegistration(user, name, email) {
 async function register(event) {
     event.preventDefault();
     if (registering) return;
-
-    const invalidFields = registrationFields.filter(field => !validateRegistrationField(field));
-    if (invalidFields.length) {
-        invalidFields[0].input.focus();
-        return;
-    }
-
+    if (!validateRegistrationForm()) return;
     const name = nameInput.value.trim();
     const email = emailInput.value.trim();
     const password = passwordInput.value;
@@ -225,6 +219,17 @@ async function register(event) {
     updateSubmitState();
     const credential = await createRegistrationAccount(email, password);
     if (credential) await finishRegistration(credential.user, name, email);
+}
+
+/**
+ * Validates all registration fields and focuses the first invalid one.
+ * @returns {boolean} Whether all fields are valid.
+ */
+function validateRegistrationForm() {
+    const invalidFields = registrationFields.filter(field => !validateRegistrationField(field));
+    if (!invalidFields.length) return true;
+    invalidFields[0].input.focus();
+    return false;
 }
 
 /**

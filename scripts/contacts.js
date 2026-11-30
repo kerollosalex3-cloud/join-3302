@@ -82,6 +82,15 @@ function updateContactFormAppearance(contact) {
     document.getElementById('contact-submit-label').textContent = isEditing ? 'Save' : 'Create contact';
     cancelContactButton.hidden = isEditing;
     deleteFromFormButton.hidden = !isEditing || contact.id === ownContact?.id;
+    updateContactFormAvatar(contact);
+}
+
+/**
+ * Updates the contact form avatar for create or edit mode.
+ * @param {object|null} contact Contact being edited, or null in create mode.
+ */
+function updateContactFormAvatar(contact) {
+    const isEditing = Boolean(contact);
     const initials = document.getElementById('contact-form-initials');
     const avatar = initials.parentElement;
     initials.hidden = !isEditing;
@@ -248,17 +257,31 @@ async function removeContact(id, user) {
     deleteContactButton.disabled = editContactButton.disabled = deleteFromFormButton.disabled = true;
     if (contactDialog.open) contactSubmit.disabled = true;
     try {
-        const tasks = await get(ref(db, 'tasks'));
-        await update(ref(db), getContactDeletion(id, tasks.val()));
+        await deleteContactAndAssignments(id);
         if (auth.currentUser?.uid !== user.uid) return;
         if (contactDialog.open) contactDialog.close();
         finishContactDeletion(id, user);
     } catch {
         (contactDialog.open ? contactFormNote : contactStatus).textContent = 'Could not delete the contact.';
     } finally {
-        contactSubmit.disabled = deleteFromFormButton.disabled = false;
-        deleteContactButton.disabled = editContactButton.disabled = false;
+        resetContactDeletionButtons();
     }
+}
+
+/**
+ * Deletes a contact and removes its task assignments.
+ * @param {string} id Contact key.
+ * @returns {Promise<void>} Resolves after the database update.
+ */
+async function deleteContactAndAssignments(id) {
+    const tasks = await get(ref(db, 'tasks'));
+    await update(ref(db), getContactDeletion(id, tasks.val()));
+}
+
+/** Re-enables the controls after a contact deletion attempt. */
+function resetContactDeletionButtons() {
+    contactSubmit.disabled = deleteFromFormButton.disabled = false;
+    deleteContactButton.disabled = editContactButton.disabled = false;
 }
 
 /**
@@ -428,16 +451,32 @@ function showContactDetails(contact, focus = true) {
     const name = document.getElementById('contact-detail-name');
     name.textContent = contact.name;
     setContactMenu(false);
+    updateContactDetailAvatar(contact);
+    updateContactDetailEmail(contact);
+    document.getElementById('contact-detail-phone').textContent = contact.phone || '—';
+    contactDetails.hidden = false;
+    if (focus) name.focus();
+}
+
+/**
+ * Updates the selected contact's detail avatar.
+ * @param {object} contact Contact to display.
+ */
+function updateContactDetailAvatar(contact) {
     const avatar = document.getElementById('contact-detail-avatar');
     avatar.textContent = getInitials(contact.name);
     const colors = getAssigneeColors(contact);
     avatar.style.backgroundColor = colors.background;
     avatar.style.color = colors.text;
+}
+
+/**
+ * Updates the selected contact's email link.
+ * @param {object} contact Contact to display.
+ */
+function updateContactDetailEmail(contact) {
     const email = document.getElementById('contact-detail-email');
     email.textContent = contact.email || '—';
     if (contact.email) email.href = 'mailto:' + contact.email;
     else email.removeAttribute('href');
-    document.getElementById('contact-detail-phone').textContent = contact.phone || '—';
-    contactDetails.hidden = false;
-    if (focus) name.focus();
 }

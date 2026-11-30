@@ -52,16 +52,23 @@ function getTaskAssigneesHtml(task) {
     if (!assignees.length) return `<div class="task-assignees"></div>`;
     const { visible, remaining } = getAssigneeBadgeGroup(assignees);
     const names = escapeHtml(assignees.map(assignee => assignee.name).join(", "));
-    const badges = visible.map(assignee => {
-        const colors = getAssigneeColors(assignee);
-        return `<span class="task-assignee" style="background-color: ${colors.background}; color: ${colors.text}" data-name="${escapeHtml(assignee.name)}" aria-hidden="true">
-            ${escapeHtml(assignee.initials || getInitials(assignee.name))}
-        </span>`;
-    }).join("");
+    const badges = visible.map(getTaskAssigneeBadgeHtml).join("");
     const overflow = remaining
         ? `<span class="task-assignee task-assignee-overflow" title="${remaining} more assigned contacts" aria-hidden="true">+${remaining}</span>`
         : "";
     return `<div class="task-assignees" aria-label="Assigned to ${names}">${badges}${overflow}</div>`;
+}
+
+/**
+ * Builds one assigned-contact badge.
+ * @param {Object} assignee Assigned contact.
+ * @returns {string} Contact badge markup.
+ */
+function getTaskAssigneeBadgeHtml(assignee) {
+    const colors = getAssigneeColors(assignee);
+    return `<span class="task-assignee" style="background-color: ${colors.background}; color: ${colors.text}" data-name="${escapeHtml(assignee.name)}" aria-hidden="true">
+            ${escapeHtml(assignee.initials || getInitials(assignee.name))}
+        </span>`;
 }
 
 /**
@@ -73,7 +80,6 @@ function getTaskCardHtml(task) {
     const categoryClass = task.category === "technical-task" ? "task-category-technical" : "";
     const categoryLabel = task.category === "technical-task" ? "Technical Task" : "User Story";
     const subtaskHtml = getTaskSubtasksHtml(task);
-    const assigneesHtml = getTaskAssigneesHtml(task);
     return `
         <div class="task-card-top">
             <span class="task-category ${categoryClass}">${categoryLabel}</span>
@@ -106,12 +112,21 @@ function getTaskCardHtml(task) {
         <h4>${escapeHtml(task.title)}</h4>
         <p class="task-description">${escapeHtml(task.description)}</p>
         ${subtaskHtml}
-        <div class="task-card-footer">
-            ${assigneesHtml}
+        ${getTaskCardFooterHtml(task)}
+    `;
+}
+
+/**
+ * Builds the task card footer with assignees and priority.
+ * @param {Object} task Task data.
+ * @returns {string} Footer markup.
+ */
+function getTaskCardFooterHtml(task) {
+    return `<div class="task-card-footer">
+            ${getTaskAssigneesHtml(task)}
             <img class="task-priority task-priority-${task.priority}"
                 src="${getPriorityIcon(task.priority)}" alt="${getPriorityLabel(task.priority)} priority">
-        </div>
-    `;
+        </div>`;
 }
 
 /**

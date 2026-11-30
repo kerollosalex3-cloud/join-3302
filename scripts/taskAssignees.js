@@ -281,20 +281,34 @@ function createTaskAssignee(contact) {
 function renderSelectedContacts() {
     const assignments = readTaskAssignees() || previousAssignees;
     const { visible, remaining } = getAssigneeBadgeGroup(assignments.filter(contact => contact?.name));
-    const badges = visible.map(contact => {
-        const badge = document.createElement('li');
-        badge.className = 'task-contact-avatar';
-        badge.title = contact.name;
-        badge.setAttribute('aria-label', contact.name);
-        setContactAvatar(badge, contact);
-        return badge;
-    });
-    if (remaining) {
-        const badge = document.createElement('li');
-        badge.className = 'task-contact-avatar task-contact-overflow';
-        badge.textContent = '+' + remaining;
-        badge.setAttribute('aria-label', remaining + ' more assigned contacts');
-        badges.push(badge);
-    }
+    const badges = visible.map(createSelectedContactBadge);
+    if (remaining) badges.push(createOverflowBadge(remaining));
     selectedContacts.replaceChildren(...badges);
+}
+
+/**
+ * Creates a badge for a selected contact.
+ * @param {object} contact Selected contact.
+ * @returns {HTMLLIElement} Contact badge.
+ */
+function createSelectedContactBadge(contact) {
+    const badge = document.createElement('li');
+    badge.className = 'task-contact-avatar';
+    badge.title = contact.name;
+    badge.setAttribute('aria-label', contact.name);
+    setContactAvatar(badge, contact);
+    return badge;
+}
+
+/**
+ * Creates a badge for additional selected contacts.
+ * @param {number} remaining Number of additional contacts.
+ * @returns {HTMLLIElement} Overflow badge.
+ */
+function createOverflowBadge(remaining) {
+    const badge = document.createElement('li');
+    badge.className = 'task-contact-avatar task-contact-overflow';
+    badge.textContent = '+' + remaining;
+    badge.setAttribute('aria-label', remaining + ' more assigned contacts');
+    return badge;
 }
