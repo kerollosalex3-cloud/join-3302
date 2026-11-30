@@ -119,6 +119,12 @@
     border-radius: 20px;
 }
 
+html:has(.task-dialog[open]),
+html:has(.board-add-task-dialog[open]) {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
 .board-add-task-dialog {
     width: min(100% - 32px, 1116px);
     max-width: 1116px;
@@ -178,6 +184,18 @@
     display: block;
     width: 16px;
     height: 16px;
+}
+
+@media (min-width: 768px) {
+    .board-add-task-dialog-content {
+        box-sizing: border-box;
+        padding-top: 56px;
+    }
+
+    .board-add-task-close {
+        top: 10px;
+        right: 16px;
+    }
 }
 
 .task-card {
@@ -746,7 +764,13 @@
     display: none;
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (width < 1024px) {
+    .task-move-menu {
+        display: block;
+    }
+}
+
+@media (min-width: 768px) and (width < 1024px) {
     .main-headline {
         gap: 28px;
         padding: 48px 32px 24px;
@@ -771,13 +795,9 @@
         flex: 1;
     }
 
-    .board-columns {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
-    }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
     .sidebar {
         display: none;
     }
@@ -901,30 +921,60 @@
         height: 18px;
     }
 
+    .board-empty {
+        padding: 8px;
+    }
+}
+
+@media (width < 1024px) {
     .board-columns {
         grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-    }
-
-    .board-column-tasks {
-        overflow: visible;
-        overscroll-behavior: auto;
+        gap: 24px;
     }
 
     .board-column-heading {
         margin-bottom: 8px;
     }
 
-    .board-empty {
-        padding: 8px;
+    .board-column-heading h3 {
+        font-size: 24px;
+        line-height: 1.2;
+    }
+
+    .board-column-tasks {
+        display: flex;
+        gap: 14px;
+        padding: 4px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior: contain auto;
+    }
+
+    .board-column-tasks:empty {
+        padding: 0;
     }
 
     .task-card {
-        max-width: 260px;
+        box-sizing: border-box;
+        flex: 0 0 216px;
+        min-height: 160px;
+        margin-bottom: 0;
+        padding: 14px;
     }
 
-    .task-move-menu {
-        display: block;
+    .task-description {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .task-move-options {
+        right: 0;
+    }
+
+    .task-card:has(.task-move-options:not([hidden])) {
+        z-index: 5;
     }
 }
 
@@ -939,7 +989,7 @@
     }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
     .board-add-task-dialog {
         width: calc(100% - 16px);
         height: calc(100dvh - 16px);

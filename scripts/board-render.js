@@ -5,11 +5,11 @@ import { bindMoveMenu } from "./boardMoveMenu.js";
 let renderedTasks = [];
 let taskSelectHandler = null;
 /**
- * Checks whether the board uses the mobile layout.
- * @returns {boolean} Whether the viewport uses the mobile layout.
+ * Checks whether task moves use the touch-friendly menu.
+ * @returns {boolean} Whether the move menu is active.
  */
-function isMobileBoard() {
-    return window.matchMedia("(max-width: 767px)").matches;
+function usesMoveMenu() {
+    return window.matchMedia("(width < 1024px)").matches;
 }
 
 /**
@@ -126,7 +126,7 @@ function bindTaskCard(card) {
  */
 function renderTaskCard(container, task) {
     const card = createTaskCard(task);
-    card.draggable = !isMobileBoard();
+    card.draggable = !usesMoveMenu();
     container.append(card);
     bindTaskCard(card);
 }
@@ -193,7 +193,7 @@ function getVisibleCardsHeight(cards, limit) {
  * @param {HTMLElement} container Column task container.
  */
 function updateColumnHeight(container) {
-    if (isMobileBoard()) {
+    if (usesMoveMenu()) {
         container.style.maxHeight = "";
         return;
     }
@@ -223,7 +223,7 @@ function scheduleColumnHeightUpdate() {
 
 /** Updates card dragging and column heights after a resize. */
 function handleBoardResize() {
-    const cardsAreDraggable = !isMobileBoard();
+    const cardsAreDraggable = !usesMoveMenu();
     boardElements.boardColumns.querySelectorAll(".task-card").forEach(card => {
         card.draggable = cardsAreDraggable;
     });

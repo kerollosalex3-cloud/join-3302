@@ -2,7 +2,7 @@ import { boardElements } from "./board-elements.js";
 import {
     filterTaskCards,
     updateEmptyColumnMessages
-} from "./board-render.js";
+} from "./board-render.js?v=4";
 
 let activeSearchQuery = "";
 

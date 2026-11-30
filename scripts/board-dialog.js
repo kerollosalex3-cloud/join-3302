@@ -2,7 +2,7 @@ import { db } from "./firebase.js";
 import { ref, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { boardElements } from "./board-elements.js";
 import { getAssigneeColors, isBackdropClick } from "../script.js";
-import { showTaskEditOverlay } from "./board-add-task-overlay.js?v=2";
+import { showTaskEditOverlay } from "./board-add-task-overlay.js?v=3";
 
 /** @type {() => object[]} */
 let getTasks = () => [];

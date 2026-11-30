@@ -21,7 +21,7 @@ function openColumnAddTask(event) {
         alert("The selected board column is invalid.");
         return;
     }
-    if (window.matchMedia("(max-width: 767px)").matches) {
+    if (window.matchMedia("(width < 768px)").matches) {
         window.location.href = "./addTask.html?status=" + encodeURIComponent(status);
         return;
     }
@@ -108,7 +108,7 @@ export function initializeAddTaskOverlay() {
     bindColumnAddButtons();
     document.getElementById("addTaskButton").addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        if (window.matchMedia("(max-width: 767px)").matches) return;
+        if (window.matchMedia("(width < 768px)").matches) return;
         event.preventDefault();
         showAddTaskDialog("todo");
     });
