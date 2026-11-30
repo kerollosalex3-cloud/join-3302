@@ -270,6 +270,14 @@ html.add-task-overlay-mode body {
     padding: clamp(36px, 7.4vh, 64px) clamp(32px, 6.6vw, 74px);
 }
 
+.task-edit-overlay-mode .add-task-main h1 {
+    display: none;
+}
+
+.task-edit-overlay-mode .task-form {
+    margin-top: 24px;
+}
+
 .add-task-overlay-mode .task-form {
     flex: 1;
     align-content: space-between;

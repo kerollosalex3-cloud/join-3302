@@ -2,8 +2,10 @@ import { requireElement } from "../script.js";
 
 const taskDialog = requireElement(".task-dialog", HTMLDialogElement);
 
+/** Status values accepted by the Board. */
 export const validTaskStatuses = new Set(["todo", "in-progress", "await-feedback", "done"]);
 
+/** Required dialog and search elements used by Board modules. */
 export const boardElements = {
     taskDialog,
     dialogCategory: requireElement(".task-dialog-category", HTMLElement, taskDialog),

@@ -2,6 +2,7 @@ import { db } from "./firebase.js";
 import { ref, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { boardElements } from "./board-elements.js";
 import { getAssigneeColors, isBackdropClick } from "../script.js";
+import { showTaskEditOverlay } from "./board-add-task-overlay.js?v=2";
 
 /** @type {() => object[]} */
 let getTasks = () => [];
@@ -364,9 +365,8 @@ function editTask() {
     if (!currentTaskId) return;
     const task = getTasks().find(candidate => candidate.id === currentTaskId);
     if (!task) return;
-    sessionStorage.setItem("editingTaskId", currentTaskId);
-    sessionStorage.setItem("editingTask", JSON.stringify(task));
-    window.location.href = `addTask.html?edit=${currentTaskId}`;
+    closeTaskDialog();
+    showTaskEditOverlay(task);
 }
 
 /**

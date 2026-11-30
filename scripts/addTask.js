@@ -26,6 +26,10 @@ let editingTaskId = getUrlSearchParam('edit');
 let originalTask = null;
 let savingTask = false;
 
+if (isOverlayMode && editingTaskId) {
+    document.documentElement.classList.add('task-edit-overlay-mode');
+}
+
 setTaskDateMinimum();
 dueDateInput.addEventListener('focus', setTaskDateMinimum);
 taskForm.addEventListener('input', updateTaskForm);
@@ -137,6 +141,9 @@ function notifyParentTaskSaved() {
     window.parent.postMessage({ type: 'join-task-saved' }, window.location.origin);
 }
 
+/**
+ * Closes the overlay or clears the form when used as a standalone page.
+ */
 function cancelOrClearTask() {
     const dialog = isOverlayMode ? window.frameElement?.closest('dialog') : null;
     if (dialog) {

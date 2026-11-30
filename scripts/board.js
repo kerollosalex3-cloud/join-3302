@@ -6,14 +6,14 @@ import {
     refreshOpenTaskSubtasks,
     showTaskDetails,
     updateSubtaskDisplay
-} from "./board-dialog.js";
+} from "./board-dialog.js?v=2";
 import { renderTasks } from "./board-render.js?v=2";
 import {
     applyBoardSearchQuery,
     getActiveSearchQuery,
     initializeBoardSearch
 } from "./board-search.js";
-import { initializeAddTaskOverlay } from "./board-add-task-overlay.js";
+import { initializeAddTaskOverlay } from "./board-add-task-overlay.js?v=2";
 
 let allTasks = [];
 

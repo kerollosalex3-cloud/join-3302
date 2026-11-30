@@ -55,6 +55,10 @@ contactDialog.addEventListener('close', () => document.body.classList.remove('co
 contactDialog.addEventListener('keydown', keepContactFormFocus);
 contactForm.addEventListener('input', clearContactFieldError);
 
+/**
+ * Opens the contact form to create a contact or edit an existing one.
+ * @param {object|null} [contact=null] Contact to edit, or null to create one.
+ */
 function openContactForm(contact = null) {
     resetContactForm();
     editingContactId = contact?.id || null;
@@ -68,6 +72,10 @@ function openContactForm(contact = null) {
     contactForm.elements.name.focus();
 }
 
+/**
+ * Updates form controls to match create or edit mode.
+ * @param {object|null} contact Contact being edited, or null in create mode.
+ */
 function updateContactFormAppearance(contact) {
     const isEditing = Boolean(contact);
     document.getElementById('contact-dialog-subtitle').hidden = isEditing;
@@ -84,10 +92,15 @@ function updateContactFormAppearance(contact) {
     avatar.style.color = colors?.text || '';
 }
 
+/**
+ * Sets the expanded state of the contact actions menu.
+ * @param {boolean} open Whether the menu is open.
+ */
 function setContactMenu(open) {
     contactMenuButton.setAttribute('aria-expanded', String(open));
 }
 
+/** Closes the selected contact details and restores focus to the list. */
 function closeContactDetails() {
     const row = contactList.querySelector('[aria-pressed="true"]');
     setContactMenu(false);
@@ -248,6 +261,11 @@ async function removeContact(id, user) {
     }
 }
 
+/**
+ * Updates the contact list after a successful deletion.
+ * @param {string} id Deleted contact ID.
+ * @param {object} user Current Firebase user.
+ */
 function finishContactDeletion(id, user) {
     if (selectedContact?.id === id) {
         selectedContact = null;
@@ -260,6 +278,12 @@ function finishContactDeletion(id, user) {
     loadContacts(user);
 }
 
+/**
+ * Closes the form and refreshes the list after a successful save.
+ * @param {object} user Current Firebase user.
+ * @param {string} id Saved contact ID.
+ * @param {object} contact Saved contact details.
+ */
 function finishContactSave(user, id, contact) {
     contactStatus.textContent = editingContactId ? 'Contact updated.' : 'Contact saved.';
     if (editingContactId && selectedContact?.id === id) showContactDetails({ ...contact, id }, false);
@@ -352,12 +376,21 @@ function renderContactRows(contacts) {
     }
 }
 
+/**
+ * Adds a heading for a contact name's initial letter.
+ * @param {string} letter Group heading.
+ */
 function addContactGroup(letter) {
     const group = document.getElementById('contact-group-template').content.firstElementChild.cloneNode(true);
     group.textContent = letter;
     contactList.append(group);
 }
 
+/**
+ * Creates a contact list row and binds its selection action.
+ * @param {object} contact Contact to display.
+ * @returns {HTMLElement} Rendered contact row.
+ */
 function createContactRow(contact) {
     const row = document.getElementById('contact-row-template').content.firstElementChild.cloneNode(true);
     const avatar = row.querySelector('.contact-list-avatar');
@@ -373,12 +406,22 @@ function createContactRow(contact) {
     return row;
 }
 
+/**
+ * Selects a contact and displays its details.
+ * @param {object} contact Selected contact.
+ * @param {HTMLButtonElement} button Contact's list button.
+ */
 function selectContact(contact, button) {
     contactList.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
     button.setAttribute('aria-pressed', 'true');
     showContactDetails(contact);
 }
 
+/**
+ * Displays the selected contact's details.
+ * @param {object} contact Contact to display.
+ * @param {boolean} [focus=true] Whether to focus the contact name.
+ */
 function showContactDetails(contact, focus = true) {
     selectedContact = contact;
     deleteContactButton.hidden = contact.id === ownContact?.id;

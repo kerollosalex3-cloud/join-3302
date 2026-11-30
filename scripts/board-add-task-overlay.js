@@ -28,9 +28,31 @@ function openColumnAddTask(event) {
     showAddTaskDialog(status);
 }
 
+/**
+ * Loads and opens the Add Task form for a board status.
+ * @param {string} status Destination task status.
+ */
 function showAddTaskDialog(status) {
+    boardElements.addTaskDialog.classList.remove("board-task-edit-dialog");
+    boardElements.addTaskDialog.setAttribute("aria-label", "Add task");
+    boardElements.addTaskFrame.title = "Add task form";
     boardElements.addTaskFrame.src =
         `./addTask.html?overlay=1&status=${encodeURIComponent(status)}`;
+    boardElements.addTaskDialog.showModal();
+}
+
+/**
+ * Opens the embedded task form with the selected task loaded for editing.
+ * @param {Object} task Task to edit.
+ */
+export function showTaskEditOverlay(task) {
+    sessionStorage.setItem("editingTaskId", task.id);
+    sessionStorage.setItem("editingTask", JSON.stringify(task));
+    boardElements.addTaskDialog.classList.add("board-task-edit-dialog");
+    boardElements.addTaskDialog.setAttribute("aria-label", "Edit task");
+    boardElements.addTaskFrame.title = "Edit task form";
+    boardElements.addTaskFrame.src =
+        `./addTask.html?overlay=1&edit=${encodeURIComponent(task.id)}`;
     boardElements.addTaskDialog.showModal();
 }
 
@@ -54,6 +76,11 @@ function closeAddTaskOnBackdrop(event) {
  */
 function resetAddTaskFrame() {
     boardElements.addTaskFrame.src = "about:blank";
+    boardElements.addTaskDialog.classList.remove("board-task-edit-dialog");
+    boardElements.addTaskDialog.setAttribute("aria-label", "Add task");
+    boardElements.addTaskFrame.title = "Add task form";
+    sessionStorage.removeItem("editingTaskId");
+    sessionStorage.removeItem("editingTask");
 }
 
 /**
