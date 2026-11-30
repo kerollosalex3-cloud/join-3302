@@ -203,28 +203,49 @@ export function openModal(contentHtml, dialogClass = "") {
     modalBox.classList.remove("wide");
     if (dialogClass) modalBox.classList.add(dialogClass);
     modalBox.innerHTML = contentHtml;
-    getElement("#modal").classList.add("show");
+    getElement("#modal").showModal();
 }
 
 /**
  * Closes the shared modal.
  */
 export function closeModal() {
-    getElement("#modal").classList.remove("show");
+    getElement("#modal").close();
     getElement("#mbox").classList.remove("wide");
 }
 
 /**
  * Opens a delete confirmation modal.
  * @param {string} question Confirmation question.
- * @param {Function} onConfirm Delete callback.
+ * @param {Function} onConfirm Delete callback, which may return a promise.
  */
 export function openDeleteConfirmDialog(question, onConfirm) {
-    openModal(`<h3>${escapeHtml(question)}</h3><div class="row">
-    <button class="btn danger" id="y">Löschen</button>
-    <button class="btn sec" id="n">Abbrechen</button></div>`);
-    getElement("#y").onclick = onConfirm;
-    getElement("#n").onclick = closeModal;
+    openModal(`<h3 id="delete-confirm-title">${escapeHtml(question)}</h3>
+    <p class="delete-confirm-error" role="alert"></p>
+    <div class="delete-confirm-actions">
+    <button class="btn" type="button" id="y">Löschen</button>
+    <button class="btn secondary-btn" type="button" id="n" autofocus>Abbrechen</button></div>`);
+    const confirmButton = getElement("#y");
+    const cancelButton = getElement("#n");
+    const modal = getElement("#modal");
+    modal.oncancel = event => {
+        if (confirmButton.disabled) event.preventDefault();
+    };
+    confirmButton.onclick = async () => {
+        confirmButton.disabled = true;
+        cancelButton.disabled = true;
+        getElement(".delete-confirm-error", modal).textContent = "";
+        try {
+            await onConfirm();
+            closeModal();
+        } catch (error) {
+            getElement(".delete-confirm-error", modal).textContent =
+                `Error deleting: ${error.message}`;
+            confirmButton.disabled = false;
+            cancelButton.disabled = false;
+        }
+    };
+    cancelButton.onclick = closeModal;
 }
 
 /**
@@ -232,7 +253,8 @@ export function openDeleteConfirmDialog(question, onConfirm) {
  * @param {MouseEvent} event Document click.
  */
 function closeOnBackdrop(event) {
-    if (isBackdropClick(event, getElement("#modal"))) closeModal();
+    const modal = getElement("#modal");
+    if (modal && isBackdropClick(event, modal) && !getElement("#y", modal)?.disabled) closeModal();
 }
 
 document.addEventListener("click", closeOnBackdrop);

@@ -1,7 +1,7 @@
 import { db } from "./firebase.js";
 import { ref, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { boardElements } from "./board-elements.js";
-import { getAssigneeColors, isBackdropClick } from "../script.js";
+import { getAssigneeColors, isBackdropClick, openDeleteConfirmDialog } from "../script.js";
 import { showTaskEditOverlay } from "./board-add-task-overlay.js";
 
 /** @type {() => object[]} */
@@ -345,17 +345,22 @@ function closeTaskDialogOnBackdrop(event) {
 }
 
 /**
- * Deletes the currently open task.
+ * Asks for confirmation before deleting the currently open task.
+ */
+function deleteTask() {
+    if (!currentTaskId) return;
+    const taskId = currentTaskId;
+    openDeleteConfirmDialog("Are you sure you want to delete this task?", () => deleteConfirmedTask(taskId));
+}
+
+/**
+ * Deletes a confirmed task.
+ * @param {string} taskId Task ID.
  * @returns {Promise<void>} Resolves after deletion.
  */
-async function deleteTask() {
-    if (!currentTaskId || !confirm("Are you sure you want to delete this task?")) return;
-    try {
-        await remove(ref(db, `tasks/${currentTaskId}`));
-        closeTaskDialog();
-    } catch (error) {
-        alert(`Error deleting task: ${error.message}`);
-    }
+async function deleteConfirmedTask(taskId) {
+    await remove(ref(db, `tasks/${taskId}`));
+    closeTaskDialog();
 }
 
 /**
