@@ -2,7 +2,7 @@
 .task-error {
     min-height: 16px;
     color: #c32900;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .task-field input[aria-invalid="true"],
@@ -221,7 +221,7 @@
     margin: 0;
     padding: 16px;
     color: var(--color-primary);
-    font-size: 16px;
+    font-size: 14px;
 }
 
 @media (max-width: 700px) {

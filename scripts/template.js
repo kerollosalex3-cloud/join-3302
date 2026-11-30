@@ -1,4 +1,4 @@
-import { escapeHtml, getAssigneeBadgeGroup, getAssigneeColors, getInitials } from "../script.js?v=4";
+import { escapeHtml, getAssigneeBadgeGroup, getAssigneeColors, getInitials } from "../script.js";
 
 /**
  * Returns the priority icon path based on the priority level.

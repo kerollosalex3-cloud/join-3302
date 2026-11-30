@@ -107,6 +107,7 @@
     display: block;
     margin-top: 4px;
     color: #c32900;
+    font-size: 14px;
 }
 
 .task-field .subtask-edit-input[aria-invalid="true"] {

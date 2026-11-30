@@ -1,7 +1,7 @@
 import { auth, db } from './firebase.js';
 import { get, ref } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import { getAssigneeBadgeGroup, getAssigneeColors, getInitials } from '../script.js?v=4';
-import { readContactRecords, readOwnContact } from './contactData.js?v=3';
+import { getAssigneeBadgeGroup, getAssigneeColors, getInitials } from '../script.js';
+import { readContactRecords, readOwnContact } from './contactData.js';
 
 const contactPicker = document.getElementById('task-assignees');
 const contactSearch = document.getElementById('task-contact-search');

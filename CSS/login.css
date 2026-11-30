@@ -192,6 +192,12 @@ html.skip-logo-intro .toast {
     place-items: center;
 }
 
+@media (width > 600px) and (width < 768px) {
+    .login-main {
+        padding-inline: 16px;
+    }
+}
+
 .login-box {
     width: min(100%, 652px);
     padding: 40px clamp(24px, 8vw, 115px);
@@ -240,14 +246,13 @@ html.skip-logo-intro .toast {
 
 .field-error {
     display: block;
-    height: 14px;
+    min-height: 18px;
     color: #e60026;
-    font-size: 11px;
-    line-height: 14px;
+    font-size: 14px;
+    line-height: 18px;
     text-align: left;
     visibility: hidden;
-    white-space: nowrap;
-    overflow: visible;
+    overflow-wrap: anywhere;
 }
 
 .field-error:not(:empty) {
@@ -342,6 +347,7 @@ html.skip-logo-intro .toast {
     border-radius: 8px;
     color: #fff;
     background: #2a3647;
+    font-size: 14px;
     text-align: center;
 }
 

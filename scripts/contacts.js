@@ -1,9 +1,9 @@
 import { auth, db, userPath } from './firebase.js';
 import { get, push, ref, runTransaction, update } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getAssigneeColors, getInitials, isBackdropClick, setFieldError } from "../script.js?v=3";
+import { getAssigneeColors, getInitials, isBackdropClick, setFieldError } from "../script.js";
 import { getContactErrors } from "./contactValidation.js";
-import { getContactDeletion, readContactRecords, readOwnContact } from './contactData.js?v=3';
+import { getContactDeletion, readContactRecords, readOwnContact } from './contactData.js';
 import { bindLogout } from './pageSession.js';
 
 const contactDialog = document.getElementById('contact-dialog');

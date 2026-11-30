@@ -69,9 +69,17 @@
     animation: none;
 }
 
+.register-page .auth-form {
+    gap: 12px;
+}
+
+.register-page .input-with-icon {
+    gap: 4px;
+}
+
 .register-page .auth-form .privacy-consent {
     display: grid;
-    grid-template-columns: 18px max-content;
+    grid-template-columns: 18px minmax(0, max-content);
     align-items: center;
     justify-content: center;
     gap: 4px 12px;
@@ -175,10 +183,6 @@
         height: 24px;
     }
 
-    .register-page .auth-form {
-        gap: 10px;
-    }
-
     .register-page .auth-form input:not([type="checkbox"]) {
         min-height: 38px;
         padding: 8px 40px 8px 12px;
@@ -204,7 +208,7 @@
     }
 
     .register-page .auth-form .privacy-consent {
-        grid-template-columns: 18px max-content;
+        grid-template-columns: 18px minmax(0, max-content);
         gap: 4px 8px;
         font-size: 16px;
     }

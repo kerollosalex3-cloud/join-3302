@@ -2,10 +2,10 @@ import { db, auth } from './firebase.js';
 import { ref, push, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getLocalDate, getUrlSearchParam, setFieldError } from "../script.js";
-import { clearTaskAssignees, loadTaskAssignees, readTaskAssignees, restoreTaskAssignees } from './taskAssignees.js?v=5';
+import { clearTaskAssignees, loadTaskAssignees, readTaskAssignees, restoreTaskAssignees } from './taskAssignees.js';
 import { bindLogout } from './pageSession.js';
-import { getTaskErrors } from './taskValidation.js?v=2';
-import { appendSubtask, updateSubtaskButton } from './subtasks.js?v=3';
+import { getTaskErrors } from './taskValidation.js';
+import { appendSubtask, updateSubtaskButton } from './subtasks.js';
 
 const validTaskStatuses = new Set(['todo', 'in-progress', 'await-feedback', 'done']);
 const requestedTaskStatus = getUrlSearchParam('status');
