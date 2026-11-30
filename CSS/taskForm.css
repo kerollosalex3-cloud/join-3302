@@ -1,8 +1,10 @@
 /* start task validation */
 .task-error {
-    min-height: 16px;
+    display: block;
+    min-height: 20px;
     color: #c32900;
     font-size: 14px;
+    line-height: 20px;
 }
 
 .task-field input[aria-invalid="true"],
@@ -284,8 +286,13 @@ html.add-task-overlay-mode body {
     margin-top: 36px;
 }
 
-.task-error:empty {
-    display: none;
+.add-task-overlay-mode .task-save-note:not(.task-save-success) {
+    min-height: 63px;
+}
+
+.add-task-overlay-mode .task-save-note:empty {
+    display: block;
+    visibility: hidden;
 }
 
 .task-form-buttons .btn {

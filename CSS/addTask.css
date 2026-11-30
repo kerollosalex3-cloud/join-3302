@@ -38,8 +38,12 @@
 }
 
 @media (max-width: 700px) {
+    html:not(.add-task-overlay-mode) {
+        scroll-padding-bottom: 240px;
+    }
+
     .add-task-main {
-        padding: 40px 16px 180px;
+        padding: 40px 16px 240px;
     }
 
     .add-task-main h1 {
@@ -346,6 +350,15 @@
 
     html:not(.add-task-overlay-mode) .task-form-actions .task-required-note {
         display: none;
+    }
+
+    html:not(.add-task-overlay-mode) .task-save-note:not(.task-save-success) {
+        position: absolute;
+        right: 0;
+        bottom: 100%;
+        left: 0;
+        padding: 8px 16px;
+        background: var(--color-background);
     }
 
     html:not(.add-task-overlay-mode) .task-form-buttons {

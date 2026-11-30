@@ -110,6 +110,11 @@
     font-size: 14px;
 }
 
+.task-subtasks .subtask-item:has(.subtask-edit-input:not([hidden])) .subtask-error[hidden] {
+    display: block;
+    visibility: hidden;
+}
+
 .task-field .subtask-edit-input[aria-invalid="true"] {
     border-color: #c32900;
 }
