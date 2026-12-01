@@ -109,13 +109,11 @@ function setContactMenu(open) {
     contactMenuButton.setAttribute('aria-expanded', String(open));
 }
 
-/** Closes the selected contact details and restores focus to the list. */
+/** Closes the contact details and restores focus to the selected row. */
 function closeContactDetails() {
     const row = contactList.querySelector('[aria-pressed="true"]');
     setContactMenu(false);
     contactDetails.hidden = true;
-    selectedContact = null;
-    row?.setAttribute('aria-pressed', 'false');
     (row || document.getElementById('add-contact')).focus();
 }
 

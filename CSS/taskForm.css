@@ -148,7 +148,8 @@
 }
 
 .task-field .task-contact-option:hover,
-.task-field .task-contact-option:has(:focus-visible) {
+.task-field .task-contact-option:has(:focus-visible),
+.task-field .task-contact-option:has(input:checked) {
     color: var(--color-surface);
     background: var(--color-primary);
 }
@@ -205,7 +206,8 @@
 }
 
 .task-contact-option:hover input,
-.task-contact-option:has(:focus-visible) input {
+.task-contact-option:has(:focus-visible) input,
+.task-contact-option:has(input:checked) input {
     color: var(--color-surface);
 }
 

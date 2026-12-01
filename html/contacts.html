@@ -68,7 +68,8 @@
                 <section class="contacts-list" aria-label="Contact list">
                     <button id="add-contact" class="btn add-contact-button" type="button" aria-label="Add new contact">
                         <span class="add-contact-text">Add new contact</span>
-                        <span class="add-contact-icon" aria-hidden="true"><img src="../assets/icons/person-signup.svg" alt="">+</span>
+                        <span class="add-contact-icon" aria-hidden="true"><img src="../assets/icons/person-signup.svg"
+                                alt="">+</span>
                     </button>
                     <input id="contact-search" type="search" placeholder="Search contacts" aria-label="Search contacts">
                     <p id="contact-search-status" class="contacts-empty" role="status"></p>
@@ -77,7 +78,10 @@
                     <ul id="contact-list" aria-label="Contacts"></ul>
                 </section>
                 <section class="contacts-content" aria-labelledby="contacts-title">
-                    <div class="contacts-heading"><h1 id="contacts-title">Contacts</h1><p>Better with a team</p></div>
+                    <div class="contacts-heading">
+                        <h1 id="contacts-title">Contacts</h1>
+                        <p>Better with a team</p>
+                    </div>
                     <section id="contact-details" aria-labelledby="contact-detail-name" hidden>
                         <button id="contact-back" class="contact-back" type="button" aria-label="Back to contacts">
                             <img src="../assets/icons/arrow-back.svg" alt="">
@@ -89,21 +93,26 @@
                                 <button id="contact-actions-toggle" type="button" aria-label="Contact actions"
                                     aria-controls="contact-detail-actions" aria-expanded="false">⋮</button>
                                 <div id="contact-detail-actions" class="contact-detail-actions">
-                                    <button id="edit-contact" type="button"><img src="../assets/icons/edit.svg" alt="">Edit</button>
-                                    <button id="delete-contact" type="button"><img src="../assets/icons/trasch.svg" alt="">Delete</button>
+                                    <button id="edit-contact" type="button"><img src="../assets/icons/edit.svg"
+                                            alt="">Edit</button>
+                                    <button id="delete-contact" type="button"><img src="../assets/icons/trasch.svg"
+                                            alt="">Delete</button>
                                 </div>
                             </div>
                         </div>
                         <h3>Contact Information</h3>
                         <dl>
-                            <dt>Email</dt><dd><a id="contact-detail-email"></a></dd>
-                            <dt>Phone</dt><dd id="contact-detail-phone"></dd>
+                            <dt>Email</dt>
+                            <dd><a id="contact-detail-email"></a></dd>
+                            <dt>Phone</dt>
+                            <dd id="contact-detail-phone"></dd>
                         </dl>
                     </section>
                 </section>
             </main>
             <!-- end contacts -->
-            <footer class="contacts-mobile-legal"><a href="privacy.html">Privacy Policy</a><a href="legal.html">Legal notice</a></footer>
+            <footer class="contacts-mobile-legal"><a href="privacy.html">Privacy Policy</a><a href="legal.html">Legal
+                    notice</a></footer>
         </div>
     </div>
 
@@ -141,7 +150,7 @@
                     <div class="contact-field">
                         <label for="contact-name">Name</label>
                         <div class="contact-input"><input id="contact-name" name="name" type="text" placeholder="Name"
-                                maxlength="120" autocomplete="name" aria-required="true"
+                                maxlength="40" autocomplete="name" aria-required="true"
                                 aria-describedby="name-error"><img src="../assets/icons/person-signup.svg" alt=""></div>
                         <small id="name-error" class="contact-error"></small>
                     </div>
@@ -162,9 +171,12 @@
                     </div>
                     <p id="contact-form-note" class="contact-form-note" role="status"></p>
                     <div class="contact-form-actions">
-                        <button id="cancel-contact" class="btn secondary-btn" type="button">Cancel <img src="../assets/icons/close.svg" alt=""></button>
-                        <button id="delete-contact-from-form" class="btn secondary-btn" type="button" hidden>Delete</button>
-                        <button class="btn" type="submit"><span id="contact-submit-label">Create contact</span> <img src="../assets/icons/check.svg" alt=""></button>
+                        <button id="cancel-contact" class="btn secondary-btn" type="button">Cancel <img
+                                src="../assets/icons/close.svg" alt=""></button>
+                        <button id="delete-contact-from-form" class="btn secondary-btn" type="button"
+                            hidden>Delete</button>
+                        <button class="btn" type="submit"><span id="contact-submit-label">Create contact</span> <img
+                                src="../assets/icons/check.svg" alt=""></button>
                     </div>
                 </form>
             </div>
