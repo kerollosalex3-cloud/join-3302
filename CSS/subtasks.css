@@ -64,9 +64,10 @@
 }
 
 .subtask-item {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 8px;
+    column-gap: 8px;
     padding-left: 8px;
     border-radius: 8px;
 }
@@ -76,9 +77,26 @@
 }
 
 .subtask-content {
-    flex: 1;
+    display: grid;
     min-width: 0;
     overflow-wrap: anywhere;
+    font-size: 16px;
+}
+
+.subtask-text,
+.subtask-edit-input {
+    grid-area: 1 / 1;
+    align-self: center;
+}
+
+.task-subtasks .subtask-content:has(.subtask-edit-input:not([hidden])) .subtask-text[hidden] {
+    display: block;
+    visibility: hidden;
+}
+
+.task-field input.subtask-edit-input {
+    height: 40px;
+    padding: 8px;
     font-size: 16px;
 }
 
@@ -104,15 +122,11 @@
 }
 
 .subtask-error {
+    grid-column: 1 / -1;
     display: block;
     margin-top: 4px;
     color: #c32900;
     font-size: 14px;
-}
-
-.task-subtasks .subtask-item:has(.subtask-edit-input:not([hidden])) .subtask-error[hidden] {
-    display: block;
-    visibility: hidden;
 }
 
 .task-field .subtask-edit-input[aria-invalid="true"] {

@@ -631,6 +631,11 @@ html:has(.delete-confirm-dialog[open]) {
     font-size: 10px;
 }
 
+.task-dialog-assignees li > span:not(.task-assignee) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 .task-dialog-subtasks li {
     display: flex;
     align-items: center;
